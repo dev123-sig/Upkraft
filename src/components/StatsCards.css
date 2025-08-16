@@ -1,0 +1,89 @@
+.stats-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 6px; /* slightly smaller gap to allow denser packing */
+  width: 100%;
+  min-height: 0;
+  height: 100%; /* let grid fill parent's height */
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 14px 12px; /* reduced padding to save space */
+  text-align: center;
+  border: 1px solid #e8eaed;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* make each stat card stretch to the grid row */
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.stat-value {
+  font-size: 2.2rem; /* slightly smaller stat value */
+  font-weight: 800;
+  color: #2575fc;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.stat-label {
+  color: #5f6368;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Remove the special styling for third card since we now have 6 cards */
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .stats-cards {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .stat-card {
+    padding: 18px 14px;
+    min-height: 90px;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+  
+  .stat-label {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-cards {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, 1fr);
+  }
+  
+  .stat-card {
+    padding: 16px 12px;
+    min-height: 80px;
+  }
+  
+  .stat-value {
+    font-size: 1.8rem;
+  }
+  
+  .stat-label {
+    font-size: 10px;
+  }
+}

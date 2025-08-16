@@ -1,0 +1,131 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  background: #fff;
+  border-bottom: 1px solid #e8eaed;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-search {
+  flex: 1;
+  max-width: 400px;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: 1px solid #e0e0e0;
+  font-size: 1rem;
+  margin-right: 24px;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.topbar-search:focus {
+  outline: none;
+  border-color: #2575fc;
+  box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.1);
+  background: #fff;
+}
+
+.topbar-search::placeholder {
+  color: #9aa0a6;
+}
+
+.topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topbar-notification {
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+.topbar-notification:hover {
+  background: #f1f3f4;
+}
+
+.topbar-user {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #202124;
+}
+
+.topbar-role {
+  color: #5f6368;
+  font-size: 0.875rem;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.topbar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e8eaed;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.topbar-avatar:hover {
+  border-color: #2575fc;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .topbar {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  
+  .topbar-search {
+    max-width: 300px;
+    margin-right: 16px;
+  }
+  
+  .topbar-profile {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 80px; /* Account for mobile bottom nav */
+  }
+  
+  .topbar-search {
+    margin-right: 0;
+    max-width: none;
+  }
+  
+  .topbar-profile {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 12px;
+  }
+  
+  .topbar-user {
+    font-size: 0.9rem;
+  }
+  
+  .topbar-avatar {
+    width: 36px;
+    height: 36px;
+  }
+}
